@@ -1,0 +1,49 @@
+
+const int sensorPin = A0;
+
+const int greenLED = 13;
+const int multiLED = 12;
+const int blueLED = 11;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(greenLED, OUTPUT);
+  pinMode(multiLED, OUTPUT);
+  pinMode(blueLED, OUTPUT);
+}
+
+void loop() {
+
+  int sensorValue = analogRead(sensorPin);
+
+  float voltage = sensorValue * (5.0 / 1023.0);
+  float temperature = voltage * 100.0;
+
+  Serial.print("Temperature: ");
+  Serial.print(temperature, 1);
+  Serial.println(" C");
+
+  // Turn all LEDs OFF
+  digitalWrite(blueLED, LOW);
+  digitalWrite(greenLED, LOW);
+  digitalWrite(multiLED, LOW);
+
+  if (temperature < 25) {
+    digitalWrite(blueLED, HIGH);
+    Serial.println("LOW TEMPERATURE");
+  }
+
+  else if (temperature <= 35) {
+    digitalWrite(greenLED, HIGH);
+    Serial.println("NORMAL TEMPERATURE");
+  }
+
+  else {
+    digitalWrite(multiLED, HIGH);
+    Serial.println("HIGH TEMPERATURE");
+  }
+
+  Serial.println("----------------");
+  delay(1000);
+}
